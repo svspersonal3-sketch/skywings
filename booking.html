@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Trip - SkyWings Travel Agency</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0066CC;
+            --light-blue: #E8F4FF;
+            --dark-blue: #003D7A;
+            --white: #FFFFFF;
+            --off-white: #F8FAFB;
+            --text-dark: #1A1A1A;
+            --text-gray: #6B7280;
+            --border-color: #E5E7EB;
+            --success-green: #10B981;
+            --shadow-sm: 0 2px 8px rgba(0, 102, 204, 0.08);
+            --shadow-md: 0 8px 24px rgba(0, 102, 204, 0.12);
+            --shadow-lg: 0 16px 48px rgba(0, 102, 204, 0.16);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text-dark);
+            background: var(--off-white);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            padding: 1.5rem 0;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-link {
+            color: var(--text-gray);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: var(--primary-blue);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .booking-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 3rem;
+        }
+
+        /* Package Summary */
+        .package-summary {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .package-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .package-summary h3 {
+            color: var(--dark-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .package-duration {
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .summary-divider {
+            border: none;
+            border-top: 1px solid var(--border-color);
+            margin: 1.5rem 0;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            color: var(--text-gray);
+        }
+
+        .summary-item.total {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            padding-top: 1rem;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .features-list li {
+            padding: 0.5rem 0;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .features-list li::before {
+            content: '✓';
+            color: var(--success-green);
+            font-weight: bold;
+        }
+
+        /* Booking Form */
+        .booking-form {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .booking-form h2 {
+            color: var(--dark-blue);
+            margin-bottom: 2rem;
+        }
+
+        .form-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .form-section h3 {
+            font-size: 1.25rem;
+            color: var(--dark-blue);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--light-blue);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-group label span {
+            color: #EF4444;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .traveler-count {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .counter-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--primary-blue);
+            background: var(--white);
+            color: var(--primary-blue);
+            border-radius: 8px;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .counter-btn:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .counter-display {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark-blue);
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .addon-price {
+            color: var(--primary-blue);
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .terms {
+            background: var(--light-blue);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .terms .checkbox-group {
+            margin: 0;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1.25rem;
+            background: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            background: var(--dark-blue);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-submit:disabled {
+            background: var(--text-gray);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        /* Success Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 16px;
+            max-width: 500px;
+            text-align: center;
+            animation: modalSlideIn 0.4s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-content h3 {
+            color: var(--dark-blue);
+            margin-bottom: 1rem;
+        }
+
+        .modal-content p {
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+        }
+
+        .btn-close {
+            padding: 1rem 2rem;
+            background: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-close:hover {
+            background: var(--dark-blue);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .booking-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .package-summary {
+                position: static;
+                order: -1;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-form {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .booking-form {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="skywings-website.html" class="logo">✈ SkyWings</a>
+            <a href="skywings-website.html" class="back-link">← Back to Home</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="booking-grid">
+            <!-- Booking Form -->
+            <div class="booking-form">
+                <h2>Complete Your Booking</h2>
+
+                <form id="bookingForm">
+                    <!-- Personal Information -->
+                    <div class="form-section">
+                        <h3>Personal Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>First Name <span>*</span></label>
+                                <input type="text" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Last Name <span>*</span></label>
+                                <input type="text" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Email <span>*</span></label>
+                                <input type="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number <span>*</span></label>
+                                <input type="tel" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Address</label>
+                            <input type="text">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>City <span>*</span></label>
+                                <input type="text" required>
+                            </div>
+                            <div class="form-group">
+                                <label>State <span>*</span></label>
+                                <input type="text" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Travel Details -->
+                    <div class="form-section">
+                        <h3>Travel Details</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Travel Date <span>*</span></label>
+                                <input type="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Number of Travelers <span>*</span></label>
+                                <div class="traveler-count">
+                                    <button type="button" class="counter-btn" onclick="updateTravelers(-1)">−</button>
+                                    <span class="counter-display" id="travelerCount">1</span>
+                                    <button type="button" class="counter-btn" onclick="updateTravelers(1)">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Special Requests</label>
+                            <textarea placeholder="Any dietary requirements, accessibility needs, or special occasions?"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Add-ons -->
+                    <div class="form-section">
+                        <h3>Add-ons (Optional)</h3>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="insurance" onchange="updateTotal()">
+                            <label for="insurance">Travel Insurance</label>
+                            <span class="addon-price">+₹999</span>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="guide" onchange="updateTotal()">
+                            <label for="guide">Private Tour Guide</label>
+                            <span class="addon-price">+₹3,500</span>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="upgrade" onchange="updateTotal()">
+                            <label for="upgrade">Room Upgrade</label>
+                            <span class="addon-price">+₹5,000</span>
+                        </div>
+                    </div>
+
+                    <!-- Terms -->
+                    <div class="terms">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="terms" required>
+                            <label for="terms">I agree to the terms and conditions and cancellation policy <span>*</span></label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Proceed to Payment</button>
+                    <div class="secure-badge">
+                        🔒 Secure booking - Your information is safe with us
+                    </div>
+                </form>
+            </div>
+
+            <!-- Package Summary -->
+            <div class="package-summary">
+                <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=800&q=80" alt="Goa Package" class="package-image" id="packageImage">
+                <h3 id="packageName">Goa Beach Paradise</h3>
+                <p class="package-duration" id="packageDuration">3 Nights / 4 Days</p>
+                
+                <ul class="features-list">
+                    <li>Beach Hotel Stay</li>
+                    <li>Breakfast Included</li>
+                    <li>Airport Pickup</li>
+                    <li>North & South Goa Tour</li>
+                    <li>Cruise Night</li>
+                </ul>
+
+                <hr class="summary-divider">
+
+                <div class="summary-item">
+                    <span>Package Price</span>
+                    <span id="basePrice">₹12,499</span>
+                </div>
+                <div class="summary-item">
+                    <span>Number of Travelers</span>
+                    <span id="travelersDisplay">1</span>
+                </div>
+                <div class="summary-item">
+                    <span>Add-ons</span>
+                    <span id="addonsPrice">₹0</span>
+                </div>
+                <div class="summary-item total">
+                    <span>Total Amount</span>
+                    <span id="totalPrice">₹12,499</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="success-icon">✅</div>
+            <h3>Booking Confirmed!</h3>
+            <p>Thank you for booking with SkyWings. We've sent a confirmation email with your booking details. Our team will contact you shortly.</p>
+            <button class="btn-close" onclick="closeModal()">Back to Home</button>
+        </div>
+    </div>
+
+    <script src="backend.js"></script>
+    <script>
+        // Get package details from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const packageData = {
+            'goa': {
+                name: 'Goa Beach Paradise',
+                duration: '3 Nights / 4 Days',
+                price: 12499,
+                image: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=800&q=80',
+                features: ['Beach Hotel Stay', 'Breakfast Included', 'Airport Pickup', 'North & South Goa Tour', 'Cruise Night']
+            },
+            'manali': {
+                name: 'Manali Adventure',
+                duration: '4 Nights / 5 Days',
+                price: 15999,
+                image: 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=800&q=80',
+                features: ['Snow Activities', 'Solang Valley Tour', 'Volvo Bus Travel', 'Hotel Stay with Breakfast', 'Adventure Sports Add-On']
+            },
+            'bali': {
+                name: 'Bali Luxury Experience',
+                duration: '5 Nights / 6 Days',
+                price: 49999,
+                image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80',
+                features: ['Airport Pickup', 'Private Pool Villa', 'Water Sports', 'Island Tour', 'Candlelight Dinner']
+            },
+            'dubai': {
+                name: 'Dubai Premium Tour',
+                duration: '5 Days',
+                price: 59999,
+                image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80',
+                features: ['Desert Safari', 'Burj Khalifa 124th Floor', 'Hotel Stay + Breakfast', 'City Tour', 'Visa + Insurance']
+            }
+        };
+
+        let currentPackage = packageData[urlParams.get('package')] || packageData['goa'];
+        let travelers = 1;
+        let basePrice = currentPackage.price;
+
+        // Initialize package details
+        document.getElementById('packageName').textContent = currentPackage.name;
+        document.getElementById('packageDuration').textContent = currentPackage.duration;
+        document.getElementById('packageImage').src = currentPackage.image;
+        document.getElementById('basePrice').textContent = `₹${basePrice.toLocaleString('en-IN')}`;
+        
+        // Update features list
+        const featuresList = document.querySelector('.features-list');
+        featuresList.innerHTML = currentPackage.features.map(f => `<li>${f}</li>`).join('');
+
+        // Update travelers
+        function updateTravelers(change) {
+            travelers = Math.max(1, Math.min(10, travelers + change));
+            document.getElementById('travelerCount').textContent = travelers;
+            document.getElementById('travelersDisplay').textContent = travelers;
+            updateTotal();
+        }
+
+        // Update total price
+        function updateTotal() {
+            let addonsTotal = 0;
+            if (document.getElementById('insurance').checked) addonsTotal += 999;
+            if (document.getElementById('guide').checked) addonsTotal += 3500;
+            if (document.getElementById('upgrade').checked) addonsTotal += 5000;
+
+            const subtotal = (basePrice * travelers) + addonsTotal;
+            
+            document.getElementById('addonsPrice').textContent = `₹${addonsTotal.toLocaleString('en-IN')}`;
+            document.getElementById('totalPrice').textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+        }
+
+        // Form submission
+        document.getElementById('bookingForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                firstName: document.querySelector('input[type="text"]').value,
+                lastName: document.querySelectorAll('input[type="text"]')[1].value,
+                email: document.querySelector('input[type="email"]').value,
+                phone: document.querySelector('input[type="tel"]').value,
+                city: document.querySelectorAll('input[type="text"]')[2].value,
+                state: document.querySelectorAll('input[type="text"]')[3].value,
+                package: urlParams.get('package') || 'goa',
+                packageName: currentPackage.name,
+                travelDate: document.querySelector('input[type="date"]').value,
+                travelers: travelers,
+                addons: [],
+                basePrice: basePrice,
+                addonsPrice: 0,
+                totalPrice: 0,
+                specialRequests: document.querySelector('textarea').value
+            };
+            
+            // Get selected addons
+            if (document.getElementById('insurance').checked) {
+                formData.addons.push('insurance');
+                formData.addonsPrice += 999;
+            }
+            if (document.getElementById('guide').checked) {
+                formData.addons.push('guide');
+                formData.addonsPrice += 3500;
+            }
+            if (document.getElementById('upgrade').checked) {
+                formData.addons.push('upgrade');
+                formData.addonsPrice += 5000;
+            }
+            
+            // Calculate total
+            formData.totalPrice = (formData.basePrice * formData.travelers) + formData.addonsPrice;
+            
+            // Save booking
+            const booking = addBooking(formData);
+            
+            // Show success modal
+            document.getElementById('successModal').classList.add('show');
+        });
+
+        // Close modal
+        function closeModal() {
+            window.location.href = 'skywings-website.html';
+        }
+
+        // Initialize
+        updateTotal();
+    </script>
+</body>
+</html>
